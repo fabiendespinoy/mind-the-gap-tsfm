@@ -1,0 +1,22 @@
+# The test cases' preprocessing: `python preprocess.py` in each of data/test/{jena,beijing,revs}.
+#
+# No model, and nothing beyond pandas: Revs and Beijing go through the vendored MuViS fork under
+# muvis/, which needs pandas, numpy and tqdm alone. These are the versions MuViS pins, and the ones
+# under which all three scripts reproduce the tracked `processed/` files byte for byte. A later
+# pandas reproduces the values but not the bytes -- pandas 3 moves the last digit of a Beijing
+# daily mean in some rows -- so another environment will do for reading the data, not for checking
+# it against the tracked files.
+#
+#     conda env create -f envs/data.yml
+#     conda activate data
+name: data
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - numpy==2.3.5
+      - pandas==2.3.3
+      - tqdm==4.67.1

@@ -1,0 +1,36 @@
+# Toto-2 (2.5b): the offset Noise Test, which is the one variant the manuscript reports it on.
+# The package is Toto-2, not Toto-1, and is installed from the commit the reported run used.
+#
+# Two commands, and the reason is worth stating: `toto-2` declares its sibling package as
+# `dd-unit-scaling @ git+https://github.com/DataDog/toto.git#subdirectory=dd_unit_scaling`, with no
+# commit -- a moving reference to whatever that repository's default branch holds today. Resolving
+# it now pulls a version requiring torch >= 2.14, which contradicts the torch the reported run
+# used, so the environment could no longer be built. Pinning the sibling here to the same commit
+# fixes the version, and `--no-deps` stops pip from resolving the unpinned line at all; everything
+# `toto-2` needs is therefore listed below rather than left to upstream's branch.
+#
+#     conda env create -f envs/toto2.yml
+#     conda activate toto2
+#     pip install --no-deps "toto-2 @ git+https://github.com/DataDog/toto.git@c5dab989dfa06c97d515a290bb696911c7fddd2b#subdirectory=toto2"
+name: toto2
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - dd-unit-scaling @ git+https://github.com/DataDog/toto.git@c5dab989dfa06c97d515a290bb696911c7fddd2b#subdirectory=dd_unit_scaling
+      # `toto-2` asks for the gluonts `torch` extra, which is what brings scipy; with --no-deps it
+      # has to be requested here. scipy is pinned rather than left to the extra's `< 1.16` cap.
+      - torch==2.11.0
+      - einops==0.8.2
+      - huggingface-hub==1.12.0
+      - safetensors==0.7.0
+      - jaxtyping==0.3.9
+      - gluonts[torch]==0.16.2
+      - lightning==2.4.0
+      - scipy==1.15.3
+      - numpy==2.1.3
+      - pandas==2.3.3
+      - matplotlib==3.10.9

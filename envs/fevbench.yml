@@ -1,0 +1,29 @@
+# fev-bench: Chronos-2 zero-shot and the four continued-pretraining variants,
+# experiments/scripts/fevbench/chronos2.sh.
+#
+# The released chronos-forecasting, as in `chronos2`, since inference needs none of the fork's
+# training switches; fev itself, at the version the reported scores were produced with. fev's
+# evaluation script and its Chronos-2 adapter are not part of the package, so the run also needs a
+# checkout of the fev repository at the pinned commit -- see the script's header.
+#
+# torch is the CUDA 12.1 build the reported runs used, as in `chronos2-train`.
+#
+#     conda env create -f envs/fevbench.yml
+#     conda activate fevbench
+name: fevbench
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.5.1+cu121
+      - chronos-forecasting==2.2.2
+      - fev==0.8.0
+      - transformers==4.57.6
+      - accelerate==1.13.0
+      - datasets==4.8.5
+      - numpy==2.4.6
+      - pandas==2.3.3

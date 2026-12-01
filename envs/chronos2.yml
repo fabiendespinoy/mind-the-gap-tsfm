@@ -1,0 +1,18 @@
+# Chronos-2, inference only: the nowcasting runs, every Noise Test variant, and X-mind preemption.
+# The package is the open-weight release; the fork that adds the continued-pretraining recipe is
+# vendored under chronos2/ and is installed by chronos2-train.yml instead.
+name: chronos2
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - chronos-forecasting==2.2.2
+      - torch==2.11.0
+      - transformers==4.57.6
+      - accelerate==1.13.0
+      - numpy==2.4.3
+      - pandas==3.0.1
+      - matplotlib==3.10.8

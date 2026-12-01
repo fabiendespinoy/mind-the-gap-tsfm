@@ -1,0 +1,33 @@
+# Step 1 of the continued-pretraining chain: the KernelSynth draw, and nothing else.
+#
+# One of the two environments here, with `data`, that hold no forecasting model. It exists because
+# the draw needs scikit-learn -- the prior is `sklearn.gaussian_process`, and the series come out of
+# `GaussianProcessRegressor.sample_y` -- which no model environment has for its own sake. gluonts is
+# in the list only to satisfy an import: `chronos2/scripts/kernel-synth.py` imports `ArrowWriter` at
+# module scope, and `data/training/kernelsynth.py` imports that file to reuse its kernel bank, so
+# gluonts and pyarrow both have to be importable even though no Arrow is ever written. gluonts does
+# not depend on pyarrow, so it has to be asked for by name.
+#
+# The versions are the ones this step was verified under, not the ones the published draw used:
+# those are not recorded. It matters more here than elsewhere, because the data is what sklearn and
+# the BLAS below it compute, so a different scikit-learn draws different series from the same prior.
+# The published `synthetic.csv` is not reproducible in any environment -- see the module docstring.
+#
+#     conda env create -f envs/kernelsynth.yml
+#     conda activate kernelsynth
+name: kernelsynth
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==2.1.3
+      - pandas==2.3.3
+      - scipy==1.16.3
+      - scikit-learn==1.7.2
+      - joblib==1.5.3
+      - threadpoolctl==3.6.0
+      - gluonts==0.16.2
+      - pyarrow==20.0.0

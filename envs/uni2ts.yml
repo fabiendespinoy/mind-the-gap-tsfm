@@ -1,0 +1,23 @@
+# Moirai-1 (large): the nowcasting runs and every Noise Test variant but the distribution shift.
+# Named after the library rather than the model; the run scripts are named after the model.
+#
+# This is the one environment on numpy 1.x. The Noise Test target goes through the transform
+# library, and numpy 1.26 moves it by up to one ULP against numpy 2.x on 45 of 100 instances, so
+# the manifest digest covers the covariates and the DAG rather than the target.
+name: uni2ts
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - uni2ts==2.0.0
+      - torch==2.4.1
+      - gluonts==0.14.4
+      - lightning==2.6.1
+      - jax==0.6.1
+      - datasets==2.17.1
+      - numpy==1.26.4
+      - pandas==2.1.4
+      - matplotlib==3.10.9

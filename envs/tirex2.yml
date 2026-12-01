@@ -1,0 +1,29 @@
+# TiRex-2: the nowcasting runs and every Noise Test variant.
+#
+# The only environment that needs a CUDA toolchain of its own. TiRex-2 runs xLSTM, whose kernels
+# are compiled on first use and keyed by shape, so a build can be triggered at any point in a run
+# rather than once at install time -- and it needs nvcc, ninja and the CUDA headers to be there
+# when it is. The conda packages below put them inside the environment; the adapter
+# (utils/models/tirex2.py) points the build at them, so no CUDA variables need exporting.
+name: tirex2
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - cuda-cccl=13.0
+  - cuda-nvcc=13.0
+  - cuda-cudart-dev=13.0
+  - libcublas-dev
+  - libcusolver-dev
+  - libcusparse-dev
+  - pip
+  - pip:
+      - tirex-2==0.2.1
+      - xlstm==2.0.6
+      - flashrnn==1.0.8
+      - ninja==1.13.2
+      - torch==2.11.0
+      - numpy==2.4.6
+      - pandas==3.0.6
+      - matplotlib==3.11.2

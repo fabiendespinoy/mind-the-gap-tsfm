@@ -1,0 +1,17 @@
+# TabPFN-TS-3: the nowcasting runs, and every Noise Test variant including the RunningIndex
+# configuration of the lagged table.
+name: tabpfn
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - tabpfn==8.0.8
+      - tabpfn-time-series==1.2.0
+      - torch==2.12.1
+      - gluonts==0.16.2
+      - numpy==2.1.3
+      - pandas==2.3.3
+      - matplotlib==3.11.0

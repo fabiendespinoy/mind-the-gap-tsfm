@@ -1,0 +1,9 @@
+The files in this directory are derived from the Beijing Multi-Site Air-Quality data
+(Chen, 2017, UCI Machine Learning Repository, https://doi.org/10.24432/C5RK5G), via the
+BeijingPM25Quality task of the Monash/UEA/UCR time series regression archive
+(https://doi.org/10.5281/zenodo.3902671), modified as described in README.md.
+
+They are distributed under the Creative Commons Attribution 4.0 International licence:
+https://creativecommons.org/licenses/by/4.0/
+
+The licence at the root of this repository does not apply to them.

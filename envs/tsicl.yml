@@ -1,0 +1,19 @@
+# TS-ICL, both modes: the nowcasting runs and every Noise Test variant but the distribution shift.
+#
+# Python 3.12 is the package's own requirement, not a preference: every tsicl wheel on PyPI
+# declares `requires-python >= 3.12`, so an older interpreter finds no candidate at all.
+name: tsicl
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - tsicl==0.2.0
+      - torch==2.9.1
+      - gluonts==0.16.2
+      - datasets==3.6.0
+      - numpy==2.1.3
+      - pandas==2.3.3
+      - matplotlib==3.11.0
